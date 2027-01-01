@@ -24,16 +24,14 @@ dependencies = [
 Repository = "https://github.com/vedicreader/cfeasy"
 Documentation = "https://vedicreader.github.io/cfeasy/"
 
-[project.entry-points.nbdev]
-cfeasy = "cfeasy._modidx:d"
 
+[project.entry-points.fastship]
+cfeasy = "cfeasy._modidx:d"
 [tool.hatch.version]
 path = "cfeasy/__init__.py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["cfeasy"]
-[tool.nbdev]
-
 [tool.hatch.build.targets.sdist]
 include = [
     "/cfeasy",
@@ -41,8 +39,17 @@ include = [
     "/pyproject.toml",
 ]
 
+[tool.fastship]
+ship-path = "nbs"
+math = "dollars"
+title = "cfeasy"
+site-url = "https://vedicreader.github.io/cfeasy"
+description = "cloudflare made easy"
+open-graph = true
+twitter-card = true
+toc = true
 [dependency-groups]
 dev = [
-    "nbdev>=3.0.12",
+    "fastship>=0.1.56; python_version >= '3.11'",
     "notebook>=7.5.5",
 ]
